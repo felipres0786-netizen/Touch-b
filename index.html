@@ -1,0 +1,128 @@
+<!-- Estudio de Belleza Touch - Rediseño con imágenes redondas -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Touch Beauty Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-dark': '#0a0a0a',
+            'accent-gold': '#d6c3a5',
+            'light-gold': '#f0d9b5',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { overflow-x: hidden; background-color: #0a0a0a; }
+    #inicio { background-repeat: no-repeat; background-position: center; background-size: cover; opacity: 0.9; min-height: 80vh; }
+    .sparkle { position: absolute; background-color: #f0d9b5; box-shadow: 0 0 5px #f0d9b5; border-radius: 50%; pointer-events: none; opacity: 0; animation: fall 10s linear infinite, flicker 1s ease-in-out infinite alternate; z-index: 0; }
+    @keyframes fall { 0%{transform:translateY(-100vh);opacity:0;}5%{opacity:1;}95%{opacity:1;}100%{transform:translateY(100vh);opacity:0;} }
+    @keyframes flicker { from{opacity:0.8;} to{opacity:1;} }
+    .mobile-menu-links { transform: translateX(100%); }
+    .mobile-menu-links.active { transform: translateX(0); }
+    #menu-overlay { visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+    #menu-overlay.active { visibility: visible; opacity: 1; }
+    html { scroll-behavior: smooth; }
+    section { position: relative; z-index: 10; }
+  </style>
+</head>
+
+<body class="bg-primary-dark text-accent-gold min-h-screen">
+  <div id="glitter-container" class="fixed top-0 left-0 w-full h-full"></div>
+  <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 md:hidden"></div>
+
+  <header class="fixed top-0 left-0 w-full bg-primary-dark/90 backdrop-blur-sm shadow-xl z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+      <a href="#inicio" class="py-2 text-3xl font-bold text-light-gold">Touch Beauty Studio</a>
+
+      <nav class="hidden md:flex space-x-8">
+        <a href="#inicio" class="text-lg p-2 rounded-md hover:text-light-gold">Inicio</a>
+        <a href="#quienes-somos" class="text-lg p-2 rounded-md hover:text-light-gold">Quiénes Somos</a>
+        <a href="#servicios" class="text-lg p-2 rounded-md hover:text-light-gold">Servicios</a>
+        <a href="#promociones" class="text-lg p-2 rounded-md hover:text-light-gold">Promociones</a>
+        <a href="#video" class="text-lg p-2 rounded-md hover:text-light-gold">Video</a>
+        <a href="#contacto" class="text-lg p-2 rounded-md hover:text-light-gold">Contacto</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <img src="1000067555.jpg" alt="Logo Touch Beauty Studio" class="hidden md:block h-12 w-auto rounded-full object-cover opacity-90" />
+        <button id="hamburger-button" class="md:hidden text-light-gold hover:text-white p-2">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-menu-links fixed top-20 right-0 h-full w-64 bg-primary-dark/95 shadow-2xl transition-transform duration-500 ease-in-out md:hidden flex flex-col items-start pt-6 border-l border-accent-gold/20 z-50">
+      <a href="#inicio" class="block px-5 py-3 text-lg hover:bg-light-gold/10">Inicio</a>
+      <a href="#quienes-somos" class="block px-5 py-3 text-lg hover:bg-light-gold/10">Quiénes Somos</a>
+      <a href="#servicios" class="block px-5 py-3 text-lg hover:bg-light-gold/10">Servicios</a>
+      <a href="#promociones" class="block px-5 py-3 text-lg hover:bg-light-gold/10">Promociones</a>
+      <a href="#video" class="block px-5 py-3 text-lg hover:bg-light-gold/10">Video</a>
+      <a href="#contacto" class="block px-5 py-3 text-lg hover:bg-light-gold/10">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- INICIO -->
+    <section id="inicio" class="p-8 max-w-4xl mx-auto text-center pt-32 flex flex-col items-center">
+      <img src="1000067555.jpg" alt="Logo principal" class="w-full max-w-xs sm:max-w-md h-auto object-contain mb-8 rounded-full shadow-2xl" />
+      <h3 class="text-2xl italic mb-4">“Estilo único, belleza sin límites”</h3>
+      <p class="text-xl bg-primary-dark/70 p-4 rounded-xl">Somos un centro estético especializado en maquillaje y peinados, además de servicios de manicura y pedicura con un toque elegante.</p>
+      <a href="#servicios" class="mt-10 inline-block bg-accent-gold text-primary-dark font-bold py-3 px-8 rounded-full shadow-xl hover:bg-light-gold transition">Explorar Servicios</a>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="p-8 max-w-6xl mx-auto text-center py-20">
+      <h2 class="text-4xl font-bold text-light-gold mb-12 border-b-2 border-accent-gold/50 inline-block pb-1">💋 Servicios 💇‍♀️</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Semipermanente -->
+        <div class="bg-white/5 p-6 rounded-2xl shadow-lg hover:scale-105 transition border border-accent-gold/10">
+          <img src="semipermanente.jpg" alt="Semipermanente" class="w-40 h-40 rounded-full mx-auto object-cover mb-4 border-4 border-accent-gold/40" />
+          <h3 class="text-xl font-bold text-light-gold">Esmaltado Semipermanente</h3>
+          <p>$30,000 - $40,000</p>
+        </div>
+
+        <!-- Polygel -->
+        <div class="bg-white/5 p-6 rounded-2xl shadow-lg hover:scale-105 transition border border-accent-gold/10">
+          <img src="polygel.jpg" alt="Polygel" class="w-40 h-40 rounded-full mx-auto object-cover mb-4 border-4 border-accent-gold/40" />
+          <h3 class="text-xl font-bold text-light-gold">Esmaltado en Polygel</h3>
+          <p>$45,000 - $55,000</p>
+        </div>
+
+        <!-- Press On -->
+        <div class="bg-white/5 p-6 rounded-2xl shadow-lg hover:scale-105 transition border border-accent-gold/10">
+          <img src="presson.jpg" alt="Press On Nails" class="w-40 h-40 rounded-full mx-auto object-cover mb-4 border-4 border-accent-gold/40" />
+          <h3 class="text-xl font-bold text-light-gold">Press On Nails</h3>
+          <p>$40,000 - $50,000</p>
+        </div>
+
+        <!-- Maquillaje -->
+        <div class="bg-white/5 p-6 rounded-2xl shadow-lg hover:scale-105 transition border border-accent-gold/10">
+          <img src="maquillaje.jpg" alt="Maquillaje Básico" class="w-40 h-40 rounded-full mx-auto object-cover mb-4 border-4 border-accent-gold/40" />
+          <h3 class="text-xl font-bold text-light-gold">Maquillaje Básico</h3>
+          <p>Desde $35,000</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-primary-dark/95 border-t border-accent-gold/20 mt-10 py-6 text-center text-sm text-accent-gold">
+    <p>© 2025 Touch Beauty Studio | Estilo único, belleza sin límites 💖</p>
+  </footer>
+</body>
+</html>
